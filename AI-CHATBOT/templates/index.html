@@ -1,21 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ANIS AI</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-
 :root {
     --bg: #080610;
     --panel: rgba(25,16,43,.48);
@@ -32,13 +27,18 @@
     box-sizing: border-box;
 }
 
+html, body {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
 body {
     margin: 0;
     height: 100vh;
     overflow: hidden;
     color: var(--text);
     font-family: Inter, sans-serif;
-
     background:
         radial-gradient(ellipse at 15% 15%,rgba(139,92,246,.20),transparent 38%),
         radial-gradient(ellipse at 85% 75%,rgba(236,72,153,.13),transparent 38%),
@@ -46,7 +46,7 @@ body {
         var(--bg);
 }
 
-button,textarea {
+button, textarea {
     font: inherit;
 }
 
@@ -88,6 +88,8 @@ button {
     display: flex;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
+    min-height: 0;
 }
 
 /* SIDEBAR */
@@ -98,13 +100,10 @@ button {
     display: flex;
     flex-direction: column;
     padding: 20px 14px;
-
     background: rgba(13,9,24,.62);
     border-right: 1px solid var(--border);
-
     backdrop-filter: blur(35px);
     -webkit-backdrop-filter: blur(35px);
-
     z-index: 10;
     transition: transform .3s ease;
 }
@@ -122,10 +121,8 @@ button {
     display: grid;
     place-items: center;
     border-radius: 14px;
-
     background: linear-gradient(135deg,#a855f7,#ec4899,#6366f1);
     box-shadow: 0 0 25px rgba(168,85,247,.35);
-
     font-size: 19px;
 }
 
@@ -146,12 +143,9 @@ button {
 .new-chat {
     width: 100%;
     padding: 13px;
-
     border: 1px solid rgba(192,132,252,.35);
     border-radius: 13px;
-
     background: linear-gradient(110deg,rgba(139,92,246,.22),rgba(236,72,153,.12));
-
     cursor: pointer;
     text-align: left;
     transition: .25s;
@@ -234,22 +228,25 @@ button {
 .main {
     flex: 1;
     min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     position: relative;
+    overflow: hidden;
 }
 
 .topbar {
     height: 68px;
+    min-height: 68px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 28px;
-
     border-bottom: 1px solid rgba(190,140,255,.10);
     background: rgba(12,8,21,.28);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .top-left {
@@ -306,9 +303,12 @@ button {
 /* CHAT */
 
 .chat-scroll {
-    flex: 1;
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     scroll-behavior: smooth;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 .chat-content {
@@ -345,16 +345,11 @@ button {
     width: 75px;
     height: 75px;
     border-radius: 25px;
-
     background: linear-gradient(135deg,#a855f7,#6366f1,#ec4899);
-
     display: grid;
     place-items: center;
-
     font-size: 29px;
-
     box-shadow: 0 0 35px rgba(168,85,247,.35),inset 0 0 18px rgba(255,255,255,.25);
-
     animation: orbPulse 4s ease-in-out infinite;
 }
 
@@ -513,6 +508,7 @@ button {
     border: 1px solid var(--border);
     background: rgba(32,22,49,.54);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-radius: 5px 16px 16px 16px;
     font-size: 13px;
     line-height: 1.8;
@@ -527,6 +523,7 @@ button {
 
 .bubble pre {
     overflow-x: auto;
+    max-width: 100%;
     padding: 13px;
     background: rgba(0,0,0,.42);
     border: 1px solid rgba(255,255,255,.08);
@@ -565,13 +562,8 @@ button {
     animation: bounce 1s infinite ease-in-out;
 }
 
-.typing span:nth-child(2) {
-    animation-delay: .15s;
-}
-
-.typing span:nth-child(3) {
-    animation-delay: .3s;
-}
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
 
 @keyframes bounce {
     50% { transform: translateY(-5px); opacity: .5; }
@@ -589,17 +581,12 @@ button {
     width: min(850px,100%);
     margin: 0 auto;
     padding: 12px 13px 10px;
-
     border: 1px solid rgba(192,132,252,.32);
     border-radius: 19px;
-
     background: rgba(28,18,44,.53);
-
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
-
     box-shadow: 0 8px 35px rgba(0,0,0,.20),0 0 22px rgba(168,85,247,.06);
-
     transition: border-color .25s,box-shadow .25s;
 }
 
@@ -609,6 +596,7 @@ button {
 }
 
 .composer textarea {
+    display: block;
     width: 100%;
     min-height: 28px;
     max-height: 150px;
@@ -714,7 +702,7 @@ button {
     cursor: pointer;
 }
 
-/* MOBILE */
+/* MOBILE SIDEBAR */
 
 .mobile-menu {
     display: none;
@@ -728,13 +716,36 @@ button {
     z-index: 8;
 }
 
+/* MOBILE RESPONSIVE */
+
 @media(max-width:760px) {
+
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+    }
+
+    .app {
+        height: var(--app-height, 100vh);
+        height: var(--app-height, 100dvh);
+        width: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
 
     .sidebar {
         position: fixed;
         inset: 0 auto 0 0;
         transform: translateX(-105%);
         width: 280px;
+        max-width: 85vw;
+        height: 100%;
     }
 
     .sidebar.open {
@@ -750,49 +761,153 @@ button {
         place-items: center;
     }
 
+    .main {
+        height: 100%;
+        min-height: 0;
+        width: 100%;
+        overflow: hidden;
+    }
+
     .topbar {
-        padding: 0 14px;
-        height: 60px;
+        height: 58px;
+        min-height: 58px;
+        padding: 0 12px;
+    }
+
+    .chat-scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
     }
 
     .chat-content {
-        padding: 22px 14px;
+        padding: 20px 13px 24px;
     }
 
     .composer-area {
-        padding: 10px 12px 13px;
+        position: relative;
+        z-index: 5;
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 9px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(transparent,rgba(8,6,16,.94) 24%);
     }
 
-    .status {
-        display: none;
+    .composer {
+        width: 100%;
+        padding: 10px 10px 9px;
+        border-radius: 17px;
+    }
+
+    .composer textarea {
+        display: block;
+        width: 100%;
+        min-height: 34px;
+        max-height: 112px;
+        padding: 5px 5px 8px;
+        font-size: 16px;
+        line-height: 1.45;
+    }
+
+    .composer-bottom {
+        min-height: 40px;
+        gap: 8px;
+    }
+
+    .tools {
+        min-width: 0;
+        flex: 1 1 auto;
+        gap: 3px;
+        flex-wrap: wrap;
+    }
+
+    .tool-btn {
+        padding: 8px 7px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .tool-btn i {
+        margin-right: 4px;
+    }
+
+    .send-btn {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .disclaimer {
+        margin-top: 7px;
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .file-list {
+        max-height: 78px;
+        overflow-y: auto;
     }
 
     .welcome {
-        min-height: 55vh;
+        min-height: min(55vh,470px);
+        min-height: min(55dvh,470px);
+        padding: 18px 0;
     }
 
-    .suggestions {
-        grid-template-columns: 1fr;
+    .welcome h1 {
+        font-size: clamp(25px,7vw,34px);
+        line-height: 1.2;
     }
 
     .welcome p {
         font-size: 12px;
     }
 
+    .orb-wrap {
+        margin-bottom: 22px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .status,
     .model-tag {
         display: none;
+    }
+
+    .message {
+        gap: 9px;
+        margin: 18px 0;
+    }
+
+    .msg-body {
+        max-width: calc(100% - 41px);
+    }
+
+    .bubble {
+        font-size: 13px;
+        overflow-wrap: anywhere;
     }
 }
 
 @media(max-width:380px) {
+    .composer-area {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
 
     .tool-btn {
-        padding: 7px 6px;
-        font-size: 10px;
+        padding: 7px 5px;
+        font-size: 9px;
     }
 
     .tool-btn i {
         margin-right: 3px;
+    }
+
+    .disclaimer {
+        font-size: 8px;
     }
 }
 
@@ -808,12 +923,9 @@ button {
 
 <div class="app">
 
-    <!-- SIDEBAR -->
-
     <aside class="sidebar" id="sidebar">
 
         <div class="brand">
-
             <div class="brand-icon">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
             </div>
@@ -822,7 +934,6 @@ button {
                 <div class="brand-name">ANIS AI</div>
                 <span class="brand-sub">NEURAL EXPERIENCE</span>
             </div>
-
         </div>
 
         <button class="new-chat" onclick="newChat()">
@@ -831,11 +942,9 @@ button {
         </button>
 
         <div class="side-label">YOUR CHATS</div>
-
         <div class="history" id="history"></div>
 
         <div class="profile">
-
             <div class="avatar">
                 <i class="fa-solid fa-user"></i>
             </div>
@@ -844,12 +953,9 @@ button {
                 <strong>Personal Workspace</strong>
                 <small>ANIS AI Assistant</small>
             </div>
-
         </div>
 
     </aside>
-
-    <!-- MAIN -->
 
     <main class="main">
 
@@ -862,7 +968,6 @@ button {
                 </button>
 
                 <span class="top-title">ANIS AI</span>
-
                 <span class="model-tag">✦ Gemini Powered</span>
 
             </div>
@@ -873,8 +978,6 @@ button {
             </div>
 
         </header>
-
-        <!-- CHAT AREA -->
 
         <section class="chat-scroll" id="chatScroll">
 
@@ -927,14 +1030,11 @@ button {
                         </button>
 
                     </div>
-
                 </div>
 
             </div>
 
         </section>
-
-        <!-- INPUT -->
 
         <footer class="composer-area">
 
@@ -991,7 +1091,6 @@ button {
 </div>
 
 <script>
-
 const input = document.getElementById("messageInput");
 const sendBtn = document.getElementById("sendBtn");
 const chatContent = document.getElementById("chatContent");
@@ -1008,7 +1107,6 @@ const MAX_FILES = 5;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function escapeHTML(value) {
-
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -1016,11 +1114,9 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#039;"
     })[char]);
-
 }
 
 function formatText(text) {
-
     let safe = escapeHTML(text);
 
     safe = safe.replace(/```([\w-]*)\n?([\s\S]*?)```/g,
@@ -1034,7 +1130,6 @@ function formatText(text) {
     safe = safe.replace(/\n/g, "<br>");
 
     return safe;
-
 }
 
 function scrollBottom() {
@@ -1042,7 +1137,6 @@ function scrollBottom() {
 }
 
 function createMessage(role, text = "", typing = false) {
-
     const wrapper = document.createElement("div");
     wrapper.className = `message ${role}`;
 
@@ -1064,91 +1158,62 @@ function createMessage(role, text = "", typing = false) {
     bubble.className = "bubble";
 
     if (typing) {
-
         bubble.innerHTML =
             '<div class="typing"><span></span><span></span><span></span></div>';
-
     } else {
-
         bubble.innerHTML = formatText(text);
-
     }
 
     body.append(name, bubble);
     wrapper.append(avatar, body);
-
     chatContent.appendChild(wrapper);
 
     scrollBottom();
 
     return { wrapper, bubble };
-
 }
 
 function hideWelcome() {
-
     const welcome = document.getElementById("welcome");
-
     if (welcome) welcome.remove();
-
 }
 
 function usePrompt(text) {
-
     input.value = text;
     input.focus();
     resizeInput();
-
 }
 
 function resizeInput() {
-
     input.style.height = "auto";
-
-    input.style.height =
-        Math.min(input.scrollHeight, 150) + "px";
-
+    input.style.height = Math.min(input.scrollHeight, 112) + "px";
 }
 
 input.addEventListener("input", resizeInput);
 
 input.addEventListener("keydown", event => {
-
     if (event.key === "Enter" && !event.shiftKey) {
-
         event.preventDefault();
         sendMessage();
-
     }
-
 });
 
 function readFileAsDataURL(file) {
-
     return new Promise((resolve, reject) => {
-
         const reader = new FileReader();
-
         reader.onload = () => resolve(reader.result);
         reader.onerror = () => reject(new Error("Could not read " + file.name));
-
         reader.readAsDataURL(file);
-
     });
-
 }
 
 fileInput.addEventListener("change", async event => {
-
     const files = Array.from(event.target.files || []);
 
     for (const file of files) {
-
         if (selectedFiles.length >= MAX_FILES) {
-
             alert("Maximum 5 files are allowed.");
             break;
-
         }
 
         const allowed = [
@@ -1159,17 +1224,13 @@ fileInput.addEventListener("change", async event => {
         ];
 
         if (!allowed.includes(file.type)) {
-
             alert("Only JPG, PNG, WEBP and PDF files are supported.");
             continue;
-
         }
 
         if (file.size > MAX_FILE_SIZE) {
-
             alert(file.name + " is larger than 5 MB.");
             continue;
-
         }
 
         if (selectedFiles.some(item =>
@@ -1177,7 +1238,6 @@ fileInput.addEventListener("change", async event => {
         )) continue;
 
         try {
-
             const data = await readFileAsDataURL(file);
 
             selectedFiles.push({
@@ -1186,26 +1246,19 @@ fileInput.addEventListener("change", async event => {
                 size: file.size,
                 data
             });
-
         } catch (error) {
-
             alert(error.message);
-
         }
-
     }
 
     fileInput.value = "";
     renderFiles();
-
 });
 
 function renderFiles() {
-
     fileList.innerHTML = "";
 
     selectedFiles.forEach((file, index) => {
-
         const chip = document.createElement("div");
         chip.className = "file-chip";
 
@@ -1222,50 +1275,37 @@ function renderFiles() {
         `;
 
         fileList.appendChild(chip);
-
     });
-
 }
 
 function removeFile(index) {
-
     selectedFiles.splice(index, 1);
     renderFiles();
-
 }
 
 function clearFiles() {
-
     selectedFiles = [];
     renderFiles();
-
 }
 
 function saveConversation() {
-
     if (!currentConversation) return;
 
     currentConversation.updated = Date.now();
 
     try {
-
         localStorage.setItem(
             "anisAIChats",
             JSON.stringify(conversations)
         );
-
     } catch (error) {
-
         console.warn("Could not save chat history.", error);
-
     }
 
     renderHistory();
-
 }
 
 function newChat() {
-
     if (isGenerating) return;
 
     currentConversation = {
@@ -1318,7 +1358,6 @@ function newChat() {
                 </button>
 
             </div>
-
         </div>
     `;
 
@@ -1327,20 +1366,16 @@ function newChat() {
 
     saveConversation();
     toggleSidebar(false);
-
 }
 
 function renderHistory() {
-
     const history = document.getElementById("history");
-
     history.innerHTML = "";
 
     conversations
         .slice()
         .sort((a,b) => b.updated - a.updated)
         .forEach(conversation => {
-
             const item = document.createElement("div");
 
             item.className = "history-item" +
@@ -1357,13 +1392,10 @@ function renderHistory() {
                 loadConversation(conversation.id);
 
             history.appendChild(item);
-
         });
-
 }
 
 function loadConversation(id) {
-
     if (isGenerating) return;
 
     const conversation =
@@ -1372,30 +1404,21 @@ function loadConversation(id) {
     if (!conversation) return;
 
     currentConversation = conversation;
-
     chatContent.innerHTML = "";
 
     if (!conversation.messages.length) {
-
         newChatView();
-
     } else {
-
         conversation.messages.forEach(message => {
-
             createMessage(message.role, message.text);
-
         });
-
     }
 
     renderHistory();
     toggleSidebar(false);
-
 }
 
 function newChatView() {
-
     chatContent.innerHTML = `
         <div class="welcome" id="welcome">
 
@@ -1407,16 +1430,13 @@ function newChatView() {
             </div>
 
             <h1>Welcome to <span class="gradient-text">ANIS AI</span></h1>
-
             <p>Ask anything and start a new conversation.</p>
 
         </div>
     `;
-
 }
 
 async function sendMessage() {
-
     if (isGenerating) return;
 
     const message = input.value.trim();
@@ -1424,7 +1444,6 @@ async function sendMessage() {
     if (!message && selectedFiles.length === 0) return;
 
     if (!currentConversation) {
-
         currentConversation = {
             id: Date.now(),
             title: "New conversation",
@@ -1433,7 +1452,6 @@ async function sendMessage() {
         };
 
         conversations.unshift(currentConversation);
-
     }
 
     const filesToSend = selectedFiles.map(file => ({...file}));
@@ -1451,10 +1469,8 @@ async function sendMessage() {
     });
 
     if (currentConversation.messages.length === 1) {
-
         currentConversation.title =
             message.slice(0,35) || "File analysis";
-
     }
 
     input.value = "";
@@ -1462,7 +1478,6 @@ async function sendMessage() {
     clearFiles();
 
     isGenerating = true;
-
     sendBtn.disabled = true;
 
     sendBtn.innerHTML =
@@ -1474,56 +1489,40 @@ async function sendMessage() {
     let fullResponse = "";
 
     try {
-
         const response = await fetch("/chat/stream", {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 message,
                 files: filesToSend
             })
-
         });
 
         if (!response.ok) {
-
             let errorMessage =
                 "Request failed: " + response.status;
 
             try {
-
                 const errorData = await response.json();
-
-                errorMessage =
-                    errorData.error || errorMessage;
-
+                errorMessage = errorData.error || errorMessage;
             } catch (_) {}
 
             throw new Error(errorMessage);
-
         }
 
         if (!response.body) {
-
             throw new Error(
                 "Streaming is not supported by this browser."
             );
-
         }
 
         const reader = response.body.getReader();
-
         const decoder = new TextDecoder();
-
         let buffer = "";
 
         while (true) {
-
             const {value, done} = await reader.read();
 
             if (done) break;
@@ -1533,63 +1532,47 @@ async function sendMessage() {
             });
 
             const lines = buffer.split("\n");
-
             buffer = lines.pop() || "";
 
             for (const line of lines) {
-
                 if (!line.trim()) continue;
 
                 const event = JSON.parse(line);
 
                 if (event.type === "delta") {
-
                     fullResponse += event.text;
 
                     assistantMessage.bubble.innerHTML =
                         formatText(fullResponse);
 
                     scrollBottom();
-
                 }
 
                 if (event.type === "error") {
-
                     throw new Error(
                         event.message || "Gemini response failed."
                     );
-
                 }
-
             }
-
         }
 
         if (buffer.trim()) {
-
             const event = JSON.parse(buffer);
 
             if (event.type === "delta") {
-
                 fullResponse += event.text;
-
             }
 
             if (event.type === "error") {
-
                 throw new Error(
                     event.message || "Gemini response failed."
                 );
-
             }
-
         }
 
         if (!fullResponse) {
-
             fullResponse =
                 "I couldn't generate a response. Please try again.";
-
         }
 
         assistantMessage.bubble.innerHTML =
@@ -1603,29 +1586,23 @@ async function sendMessage() {
         saveConversation();
 
     } catch (error) {
-
         assistantMessage.bubble.textContent =
             "⚠️ " + error.message;
 
         assistantMessage.bubble.style.color = "#fca5a5";
 
     } finally {
-
         isGenerating = false;
-
         sendBtn.disabled = false;
 
         sendBtn.innerHTML =
             '<i class="fa-solid fa-arrow-up"></i>';
 
         scrollBottom();
-
     }
-
 }
 
 function toggleSidebar(force) {
-
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("overlay");
 
@@ -1636,13 +1613,10 @@ function toggleSidebar(force) {
 
     sidebar.classList.toggle("open", shouldOpen);
     overlay.classList.toggle("show", shouldOpen);
-
 }
 
 function loadSavedChats() {
-
     try {
-
         const saved = JSON.parse(
             localStorage.getItem("anisAIChats") || "[]"
         );
@@ -1650,21 +1624,15 @@ function loadSavedChats() {
         if (Array.isArray(saved)) {
             conversations = saved;
         }
-
     } catch (error) {
-
         conversations = [];
-
     }
 
     renderHistory();
 
     if (conversations.length) {
-
         loadConversation(conversations[0].id);
-
     } else {
-
         currentConversation = {
             id: Date.now(),
             title: "New conversation",
@@ -1673,14 +1641,70 @@ function loadSavedChats() {
         };
 
         conversations.push(currentConversation);
-
         renderHistory();
-
     }
-
 }
 
 loadSavedChats();
+
+/* MOBILE VIEWPORT + KEYBOARD FIX */
+
+(function setupMobileViewport() {
+    const viewport = window.visualViewport;
+    const app = document.querySelector(".app");
+
+    function updateAppHeight() {
+        if (!app || window.matchMedia("(min-width: 761px)").matches) {
+            return;
+        }
+
+        const height = viewport ? viewport.height : window.innerHeight;
+
+        if (height > 0) {
+            document.documentElement.style.setProperty(
+                "--app-height",
+                height + "px"
+            );
+        }
+    }
+
+    updateAppHeight();
+
+    window.addEventListener("resize", updateAppHeight, {
+        passive: true
+    });
+
+    window.addEventListener("orientationchange", () => {
+        setTimeout(updateAppHeight, 150);
+    }, {
+        passive: true
+    });
+
+    if (viewport) {
+        viewport.addEventListener("resize", updateAppHeight, {
+            passive: true
+        });
+
+        viewport.addEventListener("scroll", updateAppHeight, {
+            passive: true
+        });
+    }
+
+    const messageInput = document.getElementById("messageInput");
+
+    if (messageInput) {
+        messageInput.addEventListener("focus", () => {
+            setTimeout(() => {
+                updateAppHeight();
+
+                messageInput.scrollIntoView({
+                    block: "nearest",
+                    behavior: "smooth"
+                });
+            }, 250);
+        });
+    }
+})();
 
 </script>
 
